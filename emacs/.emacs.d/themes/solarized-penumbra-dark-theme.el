@@ -87,7 +87,7 @@
                             `(denote-faces-keywords
                               ((,class (:foreground ,violet))))
                             `(org-link
-                              ((,class (:foreground ,green :underline t))))
+                              ((,class (:foreground ,cyan :underline t))))
                             `(org-done ((,class (:foreground ,base01 :bold t))))
                             `(org-agenda-date
                               ((,class
@@ -118,14 +118,14 @@
                               ((,class (:foreground unspecified))))
                             `(org-document-title
                               ((,class (:foreground ,cyan :bold t))))
-                            `(org-level-1 ((,class (:foreground ,blue))))
-                            `(org-level-2 ((,class (:foreground ,violet))))
-                            `(org-level-3 ((,class (:foreground ,green))))
-                            `(org-level-4 ((,class (:foreground ,cyan))))
-                            `(org-level-5 ((,class (:foreground ,magenta))))
-                            `(org-level-6 ((,class (:foreground ,yellow))))
-                            `(org-level-7 ((,class (:foreground ,orange))))
-                            `(org-level-8 ((,class (:foreground ,red))))
+                            `(org-level-1 ((,class (:foreground ,blue :bold t))))
+                            `(org-level-2 ((,class (:foreground ,violet :bold t))))
+                            `(org-level-3 ((,class (:foreground ,green :bold t))))
+                            `(org-level-4 ((,class (:foreground ,cyan :bold t))))
+                            `(org-level-5 ((,class (:foreground ,magenta :bold t))))
+                            `(org-level-6 ((,class (:foreground ,yellow :bold t))))
+                            `(org-level-7 ((,class (:foreground ,orange :bold t))))
+                            `(org-level-8 ((,class (:foreground ,red :bold t))))
                             `(flymake-errline
                               ((((supports :underline (:style line)))
                                 (:underline (:style line :color ,red)
