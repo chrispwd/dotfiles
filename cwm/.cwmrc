@@ -6,7 +6,7 @@
 sticky      yes
 snapdist    4
 moveamount  16
-borderwidth 3
+borderwidth 2
 #           t  b  l  r
 gap         48 16 16 16
 vtile       50
