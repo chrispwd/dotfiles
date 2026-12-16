@@ -77,68 +77,49 @@ _ps1() {
   local EXIT=$?
   history -a
   
-  local d='\[\e[0;30m\]'
-  local r='\[\e[0;31m\]'
-  local g='\[\e[0;32m\]'
-  local y='\[\e[0;33m\]'
-  local b='\[\e[0;34m\]'
-  local m='\[\e[0;35m\]'
-  local c='\[\e[0;36m\]'
-  local l='\[\e[0;37m\]'
-  local dd='\[\e[0;90m\]'
-  local rr='\[\e[0;91m\]'
-  local gg='\[\e[0;92m\]'
-  local yy='\[\e[0;93m\]'
-  local bb='\[\e[0;94m\]'
-  local mm='\[\e[0;95m\]'
-  local cc='\[\e[0;96m\]'
-  local ll='\[\e[0;97m\]'
-  local r_bd='\[\e[100;31m\]'
-  local g_bd='\[\e[100;32m\]'
-  local y_bd='\[\e[100;33m\]'
-  local b_bd='\[\e[100;34m\]'
-  local m_bd='\[\e[100;35m\]'
-  local c_bd='\[\e[100;36m\]'
-  local l_bd='\[\e[100;37m\]'
-  local rr_bd='\[\e[100;91m\]'
-  local gg_bd='\[\e[100;92m\]'
-  local yy_bd='\[\e[100;93m\]'
-  local bb_bd='\[\e[100;94m\]'
-  local mm_bd='\[\e[100;95m\]'
-  local cc_bd='\[\e[100;96m\]'
-  local ll_bd='\[\e[100;97m\]'
-  local cr='\[\e[0m\]'
-  local x='\[\e[0m\]'
-  local bold='\[\e[1m\]'
-  local bold_b='\[\e[34;1m\]'
-  local bold_l='\[\e[37;1m\]'
-  local bold_ll='\[\e[97;1m\]'
+  # Background & Reset
+  local BG_BLACK='\[\033[40m\]'
+  local CLEAR_EOL='\[\033[K\]'
+  local RESET='\[\033[0m\]'
+
+  # Foreground colors (re-asserting BG_BLACK after FG_DEFAULT ensures safety across terminals)
+  local FG_GREEN='\[\033[32m\]'
+  local FG_DEFAULT='\[\033[39m\]'
+  local FG_BLUE='\[\033[34m\]'
+  local FG_YELLOW='\[\033[33m\]'
+  local FG_RED='\[\033[31m\]'
+  local FG_BRIGHT_RED='\[\033[91m\]'
 
   B=$(git branch >/dev/null 2>&1 && git branch | grep '\*' | cut -c 3-)
 
-  # [[ $EXIT != 0 ]] && stat="${gg}exit${x} ${r}$EXIT${x} " || stat=""
-  # [[ -n "$B" ]] && B="${gg}on${x} ${y}$B${x} "
-  # PS1="${stat}${gg}as${x} ${m}\u${x} ${B}${gg}in${x} ${g}\w${x}${gg}:${x}"
-  # PS1+="\n${l}\\$ ${x}"
-
-  # path=$(shorten_git_path)
+  PS1="${BG_BLACK}"
   
-  # [[ $EXIT != 0 ]] && stat="exit ${r}${EXIT}${x}\n" || stat=""
-  # [[ -n "$B" ]] && B=" on ${y}$B${x}"
-  # PS1="${stat}as ${c}\u${x} at ${g}\h${x} in ${b}${path}${x}${B}"
-  # PS1+="\n${bb}\\$ ${x}"
-  [[ $EXIT -ne 0 ]] && stat="(${r}${EXIT}${x})" || stat=""
-  
-  if [[ -n "$B" ]]; then
-    if [[ "$(is_git_dirty)" == "yes" ]]; then
-      B=" (${y}$B*${x})"
-    else
-      B=" (${y}$B${x})"
-    fi
+  if [[ $EXIT -ne 0 ]]; then
+    PS1+="${FG_DEFAULT}exit "
+    PS1+="${FG_RED}${EXIT}"
+    PS1+="${FG_DEFAULT}; "
   fi
-  PS1="${g}\u${x}@${m}\h${x}:${b}\w${x}${B}\n${stat}${bold}>${x} "
-  # PS1+="\n\\$ "
 
+  PS1+="${FG_GREEN}\u "
+  PS1+="${FG_DEFAULT}in "
+  PS1+="${FG_BLUE}\w "
+
+  if [[ -n "$B" ]]; then
+    
+    PS1+="${FG_DEFAULT}on "
+    
+    if [[ "$(is_git_dirty)" == "yes" ]]; then
+      # B=" on ${rr}$B${x}"
+      PS1+="${FG_BRIGHT_RED}${B}"
+    else
+      # B=" on ${y}$B${x}"
+      PS1+="${FG_YELLOW}${B}"
+    fi
+    
+  fi
+  
+  PS1+="${CLEAR_EOL}${RESET}\n→ "
+  
   # Returns actual exit code of last command to prevent history append
   # from clobbering it
   return $EXIT
