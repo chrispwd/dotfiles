@@ -44,27 +44,6 @@ export PROMPT_DIRTRIM=3
 
 ######################### Prompt #######################################
 
-exit_status() {
-  [ "$?" == 0 ] && printf "" || printf " (%s)" "$?"
-}
-
-# Function to shorten the path
-# function shorten_git_path() {
-#   local full_path="$PWD"
-#   local git_root
-
-#   git_root=$(git rev-parse --show-toplevel 2>/dev/null)
-
-#   if [ -n "$git_root" ]; then
-#     # If inside a Git repo, display path relative to the repo root
-#     local relative_path="${full_path#"$git_root"}"
-#     echo "$(basename "$git_root")${relative_path}"
-#   else
-#     # If not in a Git repo, do normal full path
-#     echo "${full_path/$HOME/\~}"
-#   fi
-# }
-
 is_git_dirty() {
   if git status --porcelain 2>/dev/null | grep -q '.*'; then
     echo "yes"
@@ -86,6 +65,7 @@ _ps1() {
   local FG_GREEN='\[\033[32m\]'
   local FG_DEFAULT='\[\033[39m\]'
   local FG_BLUE='\[\033[34m\]'
+  local FG_CYAN_BOLD='\[\033[1;36;40m\]'
   local FG_YELLOW='\[\033[33m\]'
   local FG_RED='\[\033[31m\]'
   local FG_BRIGHT_RED='\[\033[91m\]'
@@ -110,14 +90,17 @@ _ps1() {
     
     if [[ "$(is_git_dirty)" == "yes" ]]; then
       # B=" on ${rr}$B${x}"
-      PS1+="${FG_BRIGHT_RED}${B}"
+      PS1+="${FG_BRIGHT_RED}${B} "
     else
       # B=" on ${y}$B${x}"
-      PS1+="${FG_YELLOW}${B}"
+      PS1+="${FG_YELLOW}${B} "
     fi
-    
   fi
-  
+
+  if [[ -n "$IN_NIX_SHELL" ]]; then
+    PS1+="${FG_DEFAULT}inside "
+    PS1+="${FG_CYAN_BOLD}nix-subshell"
+  fi
   PS1+="${CLEAR_EOL}${RESET}\n→ "
   
   # Returns actual exit code of last command to prevent history append
@@ -125,7 +108,7 @@ _ps1() {
   return $EXIT
 }
 
-PROMPT_COMMAND="_ps1"
+export PROMPT_COMMAND="_ps1"
 
 ######################### Development tools ############################
 
